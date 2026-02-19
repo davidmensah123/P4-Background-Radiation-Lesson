@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L6: Background Radiation Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .source-grid-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feedback-correct {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .feedback-incorrect {
+            color: #dc2626;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-slate-800">
+
+    <!-- Header & Intro -->
+    <header class="bg-indigo-900 text-white py-12 px-6 shadow-xl">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between">
+            <div class="text-center md:text-left mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Background Radiation</h1>
+                <p class="text-xl opacity-90 max-w-xl">Understanding the invisible energy surrounding us every day.</p>
+                <div class="mt-6 flex flex-wrap gap-2">
+                    <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm font-medium">#Physics</span>
+                    <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm font-medium">#Radioactivity</span>
+                    <span class="bg-indigo-700 px-3 py-1 rounded-full text-sm font-medium">#Safety</span>
+                </div>
+            </div>
+            <!-- Astronaut Illustration (SVG) -->
+            <div class="w-48 h-48 bg-white/10 rounded-full flex items-center justify-center p-4">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-32 h-32">
+                    <path d="M12 2a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5zM5 13a7 7 0 0 0 14 0M12 18v3M9 21h6" />
+                    <circle cx="12" cy="7" r="1.5" fill="currentColor"/>
+                    <path d="M16 11c0 2-4 2-4 2s-4 0-4-2" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+
+        <!-- Objectives & Keywords -->
+        <section class="grid md:grid-cols-2 gap-8">
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-800 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Learning Objectives
+                </h2>
+                <ul class="space-y-3">
+                    <li class="flex items-start"><span class="text-indigo-600 mr-2">•</span> Describe background radiation.</li>
+                    <li class="flex items-start"><span class="text-indigo-600 mr-2">•</span> Compare natural and artificial sources.</li>
+                    <li class="flex items-start"><span class="text-indigo-600 mr-2">•</span> Discuss the correlation between exposure and cancer risk.</li>
+                </ul>
+            </div>
+            <div class="card p-8">
+                <h2 class="text-2xl font-bold mb-4 text-indigo-800 flex items-center">
+                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Keywords
+                </h2>
+                <div class="flex flex-wrap gap-3">
+                    <span class="bg-white border-2 border-indigo-100 px-4 py-2 rounded-lg font-bold text-indigo-700 shadow-sm">Background Radiation</span>
+                    <span class="bg-white border-2 border-indigo-100 px-4 py-2 rounded-lg font-bold text-indigo-700 shadow-sm">Irradiation</span>
+                    <span class="bg-white border-2 border-indigo-100 px-4 py-2 rounded-lg font-bold text-indigo-700 shadow-sm">Correlation</span>
+                    <span class="bg-white border-2 border-indigo-100 px-4 py-2 rounded-lg font-bold text-indigo-700 shadow-sm">Cause</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is Background Radiation? -->
+        <section id="what-is-it" class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-900">What is Background Radiation?</h2>
+                <p class="text-lg text-slate-600 mt-2">Radiation that is all around us, all the time.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div class="bg-green-50 p-6 rounded-xl border-l-4 border-green-500 shadow-sm">
+                        <h3 class="text-xl font-bold text-green-800 mb-2">Natural Sources</h3>
+                        <ul class="grid grid-cols-2 gap-2">
+                            <li class="flex items-center">🌌 Cosmic rays</li>
+                            <li class="flex items-center">🪨 Rocks</li>
+                            <li class="flex items-center">🍌 Food</li>
+                            <li class="flex items-center">💨 Radon Gas</li>
+                        </ul>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-500 shadow-sm">
+                        <h3 class="text-xl font-bold text-orange-800 mb-2">Artificial Sources</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">🏥 Radioactive medical equipment (X-rays)</li>
+                            <li class="flex items-center">☢️ Nuclear weapons fallout</li>
+                            <li class="flex items-center">💥 Nuclear accidents</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card p-6 flex flex-col items-center justify-center text-center">
+                    <!-- SVG Illustration of Granite Rocks -->
+                    <svg viewBox="0 0 200 150" class="w-full max-w-xs h-auto mb-4">
+                        <path d="M40 120 Q60 50 110 90 T180 120" fill="#718096" />
+                        <path d="M20 130 Q50 80 80 110 T140 130" fill="#4a5568" />
+                        <path d="M100 130 Q130 70 160 100 T190 130" fill="#2d3748" />
+                        <rect x="0" y="125" width="200" height="25" fill="#e2e8f0" />
+                        <path d="M30 125 L35 110 L40 125 M80 125 L85 115 L90 125" stroke="#48bb78" stroke-width="3" fill="none" />
+                        <!-- Radiation waves -->
+                        <g stroke="rgba(255, 0, 0, 0.4)" stroke-width="2" fill="none">
+                            <path d="M50 80 Q60 60 70 80" class="animate-pulse" />
+                            <path d="M120 70 Q130 50 140 70" class="animate-pulse" style="animation-delay: 0.5s" />
+                        </g>
+                    </svg>
+                    <p class="text-sm font-medium text-slate-500 italic">Common granite rocks contain trace radioactive isotopes like Uranium, emitting background radiation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Radiation Exposure & Pie Chart Section -->
+        <section class="card p-10 bg-indigo-50">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1 space-y-4">
+                    <h2 class="text-3xl font-bold text-indigo-900 underline decoration-indigo-300">Radiation Exposure in the UK</h2>
+                    <p class="text-slate-700 leading-relaxed">
+                        The average person in the UK is exposed to roughly <strong>2.7 mSv</strong> (millisieverts) per year.
+                    </p>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-indigo-500">
+                        <h4 class="font-bold text-indigo-800">Why Radon is Dangerous:</h4>
+                        <p class="text-sm">Radon gas undergoes <strong>alpha decay</strong>. While alpha is easily blocked by skin, <em>inhaling</em> it allows the highly ionising radiation to reach delicate lung tissue, causing cell mutation and cancer.</p>
+                    </div>
+                    <div class="flex gap-4 mt-4">
+                        <div class="flex-1 p-3 bg-white rounded shadow-sm text-center">
+                            <div class="text-2xl font-bold text-red-600">50%</div>
+                            <div class="text-xs uppercase tracking-wider font-bold">Radon Gas</div>
+                        </div>
+                        <div class="flex-1 p-3 bg-white rounded shadow-sm text-center">
+                            <div class="text-2xl font-bold text-blue-600">14%</div>
+                            <div class="text-xs uppercase tracking-wider font-bold">Medical</div>
+                        </div>
+                        <div class="flex-1 p-3 bg-white rounded shadow-sm text-center">
+                            <div class="text-2xl font-bold text-green-600">12%</div>
+                            <div class="text-xs uppercase tracking-wider font-bold">Food/Drink</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Pie Chart Component -->
+                <div class="w-64 h-64 relative">
+                   <svg viewBox="0 0 32 32" class="w-full h-full transform -rotate-90">
+                        <circle r="16" cx="16" cy="16" fill="#fefcbf" /> <!-- Radon 50% -->
+                        <circle r="16" cx="16" cy="16" fill="transparent" stroke="#fc8181" stroke-width="32" stroke-dasharray="50 100" />
+                        <circle r="16" cx="16" cy="16" fill="transparent" stroke="#63b3ed" stroke-width="32" stroke-dasharray="14 100" stroke-dashoffset="-50" />
+                        <circle r="16" cx="16" cy="16" fill="transparent" stroke="#68d391" stroke-width="32" stroke-dasharray="12 100" stroke-dashoffset="-64" />
+                        <circle r="16" cx="16" cy="16" fill="transparent" stroke="#a0aec0" stroke-width="32" stroke-dasharray="24 100" stroke-dashoffset="-76" />
+                   </svg>
+                   <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                       <span class="bg-white px-2 py-1 rounded-full text-[10px] font-bold shadow-sm">UK SOURCES</span>
+                   </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Correlation vs Cause Task -->
+        <section class="space-y-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-900">Correlation vs. Cause</h2>
+                <p class="text-lg text-slate-600 mt-2">Just because two things happen together doesn't mean one caused the other.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card p-6 border-b-4 border-yellow-400">
+                    <h3 class="font-bold text-lg mb-2">High Risk Jobs</h3>
+                    <p class="text-sm">Nuclear workers, X-ray technicians, pilots, and air crew are monitored using <strong>radiation badges</strong>.</p>
+                </div>
+                <div class="card p-6 border-b-4 border-blue-400">
+                    <h3 class="font-bold text-lg mb-2">Lead Protection</h3>
+                    <p class="text-sm">Experts wear lead-lined coats because lead is dense enough to absorb most background radiation.</p>
+                </div>
+                <div class="card p-6 border-b-4 border-red-400">
+                    <h3 class="font-bold text-lg mb-2">Other Factors</h3>
+                    <p class="text-sm">Smoking, Obesity, Alcoholism, and Diabetes are also linked to cancer, making study results complex.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROGRESS CHECK SECTION -->
+        <section id="progress-check" class="space-y-8 bg-slate-100 p-8 rounded-2xl border-2 border-slate-200 shadow-inner">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-slate-900">Progress Check</h2>
+                <p class="text-lg text-slate-600 mt-2">Check your understanding of the data and concepts presented.</p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Question 1 Block -->
+                <div class="space-y-4">
+                    <div class="p-4 bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg shadow-sm text-sm italic">
+                        1. The pie chart shows the sources of background radiation and the radiation doses in millisievert (mSv) that the average person in the UK is exposed to in one year.
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="card p-6 bg-white shadow-sm">
+                            <p class="text-sm font-bold mb-3">a. What is the radiation dose of radon gas? <span class="text-slate-400 font-normal italic">(Assuming 2.7mSv total)</span></p>
+                            <div class="flex gap-2">
+                                <input id="pc-q1a" type="text" placeholder="mSv..." class="flex-1 p-2 border rounded outline-none focus:ring-2 focus:ring-indigo-400">
+                                <span class="bg-indigo-100 px-3 py-2 rounded font-bold text-xs flex items-center">mSv</span>
+                            </div>
+                            <p id="pc-q1a-feedback" class="text-xs mt-1 h-4"></p>
+                        </div>
+                        <div class="card p-6 bg-white shadow-sm">
+                            <p class="text-sm font-bold mb-3">b. Suggest two reasons why a person may receive higher than average radiation dose from background sources.</p>
+                            <textarea id="pc-q1b" placeholder="Factor 1 and Factor 2..." class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-indigo-400 h-24 text-sm"></textarea>
+                            <p id="pc-q1b-feedback" class="text-xs mt-1 h-4"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 Block (Table Included) -->
+                <div class="space-y-6">
+                    <div class="p-4 bg-indigo-50 border-l-4 border-indigo-500 rounded-r-lg shadow-sm text-sm italic">
+                        2. Exposure to radon gas can cause lung cancer. A recent study has compared the risk of lung cancer cases in non-smokers and smokers from 40 years to 70 years. A summary of the data from the study is shown in the table.
+                    </div>
+
+                    <!-- Radon Study Table -->
+                    <div class="card overflow-hidden shadow-lg">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-indigo-900 text-white">
+                                <tr>
+                                    <th class="p-4">Exposure to Radon Gas</th>
+                                    <th class="p-4">Risk: Non-smokers</th>
+                                    <th class="p-4">Risk: Smokers</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 bg-white">
+                                <tr>
+                                    <td class="p-4 font-medium">No exposure</td>
+                                    <td class="p-4">0.5%</td>
+                                    <td class="p-4">10%</td>
+                                </tr>
+                                <tr class="bg-slate-50">
+                                    <td class="p-4 font-medium">Moderate exposure</td>
+                                    <td class="p-4">2%</td>
+                                    <td class="p-4">15%</td>
+                                </tr>
+                                <tr class="bg-indigo-50 font-bold">
+                                    <td class="p-4">Very high exposure</td>
+                                    <td class="p-4 text-indigo-700">3%</td>
+                                    <td class="p-4 text-red-600">35%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Task 2 Questions -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="card p-6 bg-white shadow-sm">
+                            <p class="text-sm font-bold mb-2">What was the control variable in the study?</p>
+                            <input id="pc-q2a" type="text" placeholder="..." class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-indigo-400 text-sm">
+                            <p id="pc-q2a-feedback" class="text-xs mt-1 h-4"></p>
+                        </div>
+                        <div class="card p-6 bg-white shadow-sm">
+                            <p class="text-sm font-bold mb-2">Why were people who had no exposure to radon gas included?</p>
+                            <input id="pc-q2b" type="text" placeholder="..." class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-indigo-400 text-sm">
+                            <p id="pc-q2b-feedback" class="text-xs mt-1 h-4"></p>
+                        </div>
+                        <div class="card p-6 bg-white shadow-sm">
+                            <p class="text-sm font-bold mb-2">Describe the conclusion that can be made on the results.</p>
+                            <textarea id="pc-q2c" placeholder="..." class="w-full p-2 border rounded outline-none focus:ring-2 focus:ring-indigo-400 h-24 text-sm"></textarea>
+                            <p id="pc-q2c-feedback" class="text-xs mt-1 h-4"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center pt-8">
+                <button onclick="checkProgress()" class="bg-green-600 text-white px-10 py-4 rounded-full font-bold shadow-xl hover:bg-green-700 transition transform hover:scale-105">Mark Progress Check</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 px-6 text-center">
+        <p>© 2024 Stematrix Physics Lessons | Background Radiation Interactive Module</p>
+    </footer>
+
+    <script>
+        // Progress Check Marking Logic
+        function checkProgress() {
+            // 1a. Radon dose (50% of 2.7 = 1.35)
+            const q1a = document.getElementById('pc-q1a').value.trim();
+            const f1a = document.getElementById('pc-q1a-feedback');
+            if(q1a === "1.35") {
+                f1a.innerText = "✓ Correct (50% of 2.7 mSv is 1.35 mSv)"; f1a.className = "text-xs mt-1 feedback-correct";
+            } else {
+                f1a.innerText = "✗ Try again. Calculate 50% of 2.7 mSv."; f1a.className = "text-xs mt-1 feedback-incorrect";
+            }
+
+            // 1b. Two reasons
+            const q1b = document.getElementById('pc-q1b').value.toLowerCase();
+            const f1b = document.getElementById('pc-q1b-feedback');
+            const keywords1b = ["occupation", "job", "location", "place", "granite", "medical", "treatment", "x-ray", "pilot", "nuclear"];
+            let matches1b = keywords1b.filter(kw => q1b.includes(kw));
+            if(matches1b.length >= 2) {
+                f1b.innerText = "✓ Good reasons suggested!"; f1b.className = "text-xs mt-1 feedback-correct";
+            } else {
+                f1b.innerText = "✗ Mention two factors like job or geographical location."; f1b.className = "text-xs mt-1 feedback-incorrect";
+            }
+
+            // 2a. Control Variable
+            const q2a = document.getElementById('pc-q2a').value.toLowerCase();
+            const f2a = document.getElementById('pc-q2a-feedback');
+            if(q2a.includes("age")) {
+                f2a.innerText = "✓ Correct (Age range 40-70 was kept the same)"; f2a.className = "text-xs mt-1 feedback-correct";
+            } else {
+                f2a.innerText = "✗ What factor was kept constant (e.g., the age group)?"; f2a.className = "text-xs mt-1 feedback-incorrect";
+            }
+
+            // 2b. Why no exposure group?
+            const q2b = document.getElementById('pc-q2b').value.toLowerCase();
+            const f2b = document.getElementById('pc-q2b-feedback');
+            if(q2b.includes("control") || q2b.includes("compare") || q2b.includes("baseline")) {
+                f2b.innerText = "✓ Correct (Acts as a control or comparison group)"; f2b.className = "text-xs mt-1 feedback-correct";
+            } else {
+                f2b.innerText = "✗ They act as a control group for comparison."; f2b.className = "text-xs mt-1 feedback-incorrect";
+            }
+
+            // 2c. Conclusion
+            const q2c = document.getElementById('pc-q2c').value.toLowerCase();
+            const f2c = document.getElementById('pc-q2c-feedback');
+            const keywords2c = ["increase", "risk", "smoking", "higher", "radon", "cancer", "smokers"];
+            let matches2c = keywords2c.filter(kw => q2c.includes(kw));
+            if(matches2c.length >= 3) {
+                f2c.innerText = "✓ Excellent summary of the positive correlation."; f2c.className = "text-xs mt-1 feedback-correct";
+            } else {
+                f2c.innerText = "✗ Describe how both radon and smoking affect the risk levels."; f2c.className = "text-xs mt-1 feedback-incorrect";
+            }
+        }
+    </script>
+</body>
+</html>
